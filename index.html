@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Major mayor destroyer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- META SCREEN (upgrade tree between runs) -->
+  <div id="meta-screen" class="screen active">
+    <div id="meta-content">
+      <div id="meta-header">
+        <div id="game-title">Major mayor destruction</div>
+        <div id="meta-stats">
+          <span>PENÍZE: <strong id="meta-money">0</strong></span>
+          <span>RUN: <strong id="meta-run">0</strong></span>
+          <span>NEJLEPŠÍ: <strong id="meta-best">0</strong></span>
+        </div>
+      </div>
+      <div id="upgrade-tree"></div>
+      <div id="map-selector"></div>
+      <button id="start-btn">▶ SPUSTIT RUN</button>
+    </div>
+  </div>
+
+  <!-- GAME SCREEN -->
+  <div id="game-screen" class="screen">
+    <canvas id="game-canvas"></canvas>
+    <div id="hud">
+      <div id="hud-left">
+        <div class="hud-item">⏱ <span id="hud-time">20</span>s</div>
+        <div class="hud-item">💰 <span id="hud-score">0</span></div>
+      </div>
+      <div id="hud-center">
+        <div id="hud-disaster-name"></div>
+      </div>
+      <div id="hud-right">
+        <div class="hud-item" id="hud-hidden-metrics"></div>
+      </div>
+    </div>
+    <div id="event-banner"></div>
+  </div>
+
+  <!-- RUN OVER SCREEN -->
+  <div id="runover-screen" class="screen">
+    <div id="runover-content">
+      <div id="runover-title">RUN SKONČIL</div>
+      <div id="runover-stats"></div>
+      <button id="continue-btn">POKRAČOVAT →</button>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="voronoi.js"></script>
+  <script src="city.js"></script>
+  <script src="disaster.js"></script>
+  <script src="events.js"></script>
+  <script src="meta.js"></script>
+  <script src="ui.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

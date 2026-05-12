@@ -1,0 +1,343 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Bebas+Neue&display=swap');
+
+:root {
+  --bg: #0a0a0f;
+  --bg2: #11111a;
+  --fg: #e8e0c8;
+  --accent: #ff4400;
+  --accent2: #ffcc00;
+  --accent3: #00ff99;
+  --dim: #444455;
+  --road: #222233;
+  --road-line: #555566;
+  --panel: rgba(10,10,20,0.92);
+  --font-mono: 'Share Tech Mono', monospace;
+  --font-display: 'Bebas Neue', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-mono);
+  overflow: hidden;
+  width: 100vw;
+  height: 100vh;
+  user-select: none;
+}
+
+/* ── SCREENS ── */
+.screen {
+  position: absolute;
+  inset: 0;
+  display: none;
+  &.active { display: flex; }
+}
+
+/* ── META SCREEN ── */
+#meta-screen {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 39px, var(--dim) 39px, var(--dim) 40px),
+    repeating-linear-gradient(90deg, transparent, transparent 39px, var(--dim) 39px, var(--dim) 40px);
+  background-size: 40px 40px;
+  background-position: center;
+}
+
+#meta-content {
+  width: min(900px, 95vw);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+#meta-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 12px;
+}
+
+#game-title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 8vw, 6rem);
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  line-height: 1;
+  text-shadow: 0 0 30px var(--accent), 4px 4px 0 #660000;
+}
+
+#meta-stats {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  font-size: 0.85rem;
+  color: var(--dim);
+  strong { color: var(--accent2); }
+}
+
+#upgrade-tree {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-height: 58vh;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+#upgrade-tree::-webkit-scrollbar { width: 4px; }
+#upgrade-tree::-webkit-scrollbar-track { background: var(--bg2); }
+#upgrade-tree::-webkit-scrollbar-thumb { background: var(--accent); }
+
+.upg-category {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.upg-cat-header {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  border-bottom: 1px solid var(--dim);
+  padding-bottom: 4px;
+  opacity: 0.75;
+}
+
+.upg-cat-header.upg-cat-owned {
+  color: var(--accent3);
+  border-color: var(--accent3);
+  opacity: 0.6;
+}
+
+.upg-cat-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.upgrade-card {
+  border: 1px solid var(--dim);
+  background: var(--bg2);
+  padding: 14px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+  position: relative;
+
+  &:hover:not(.locked):not(.owned) {
+    border-color: var(--accent2);
+    background: #1a1a22;
+  }
+
+  &.owned {
+    border-color: var(--accent3);
+    opacity: 0.6;
+    cursor: default;
+  }
+
+  &.locked {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  .upg-name {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    letter-spacing: 0.05em;
+    color: var(--accent2);
+    margin-bottom: 6px;
+  }
+
+  .upg-desc {
+    font-size: 0.72rem;
+    color: var(--fg);
+    opacity: 0.7;
+    line-height: 1.5;
+    margin-bottom: 8px;
+  }
+
+  .upg-cost {
+    font-size: 0.8rem;
+    color: var(--accent);
+  }
+
+  .upg-owned-badge {
+    position: absolute;
+    top: 8px; right: 8px;
+    font-size: 0.65rem;
+    color: var(--accent3);
+    border: 1px solid var(--accent3);
+    padding: 1px 5px;
+  }
+}
+
+#start-btn, #continue-btn {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  letter-spacing: 0.15em;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 14px 48px;
+  cursor: pointer;
+  align-self: center;
+  transition: background 0.15s, transform 0.1s;
+  box-shadow: 4px 4px 0 #660000;
+  &:hover { background: #ff6622; transform: translate(-1px, -1px); }
+  &:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #660000; }
+}
+
+/* ── GAME SCREEN ── */
+#game-screen {
+  flex-direction: column;
+}
+
+#game-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: none;
+}
+
+/* ── HUD ── */
+#hud {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--dim);
+  z-index: 10;
+  pointer-events: none;
+}
+
+#hud-left, #hud-right {
+  display: flex;
+  gap: 20px;
+}
+
+.hud-item {
+  font-size: 0.9rem;
+  span { color: var(--accent2); font-size: 1.1rem; }
+}
+
+#hud-center {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+
+#hud-hidden-metrics {
+  font-size: 0.7rem;
+  color: var(--dim);
+  display: flex;
+  gap: 10px;
+}
+
+/* ── EVENT BANNER ── */
+#event-banner {
+  position: absolute;
+  top: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--accent2);
+  color: #000;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  letter-spacing: 0.12em;
+  padding: 8px 32px;
+  z-index: 20;
+  display: none;
+  pointer-events: none;
+  box-shadow: 4px 4px 0 #aa8800;
+  &.visible { display: block; }
+}
+
+/* ── RUN OVER SCREEN ── */
+#runover-screen {
+  align-items: center;
+  justify-content: center;
+  background: rgba(4,8,16,0.62);
+  backdrop-filter: blur(3px);
+  pointer-events: none;
+  &.active { pointer-events: auto; }
+}
+
+#runover-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  text-align: center;
+  background: rgba(8,10,22,0.88);
+  border: 1px solid var(--dim);
+  padding: 40px 56px;
+  box-shadow: 0 0 60px rgba(255,68,0,0.15);
+}
+
+#runover-title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 10vw, 7rem);
+  color: var(--accent);
+  text-shadow: 0 0 40px var(--accent);
+  letter-spacing: 0.1em;
+}
+
+#runover-stats {
+  font-size: 1rem;
+  line-height: 2;
+  color: var(--fg);
+  strong { color: var(--accent2); }
+}
+
+/* ── RESET UPGRADE ── */
+.upgrade-card.reset-card {
+  border-color: #551111;
+  background: #1a0505;
+  .upg-name { color: #ff4444; }
+  .upg-cost { color: #ff4444; }
+  &:hover { border-color: #ff4444; background: #220808; }
+}
+
+/* ── MAP SELECTOR ── */
+#map-selector {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.map-sel-label {
+  font-size: 0.75rem;
+  color: var(--dim);
+  letter-spacing: 0.1em;
+}
+
+.map-sel-btn {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  background: var(--bg2);
+  color: var(--fg);
+  border: 1px solid var(--dim);
+  padding: 6px 20px;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+  &:hover { border-color: var(--accent2); color: var(--accent2); }
+  &.active { border-color: var(--accent); color: var(--accent); background: #1a0a00; }
+}
+
+/* ── SCROLLBAR GLOBAL ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--dim); }
