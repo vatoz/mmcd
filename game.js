@@ -77,6 +77,7 @@ const Game = (() => {
     CONFIG._bankGrowthRange = 1 + (runEffects.bankGrowthRange || 0); // base 1 hop + upgrades
     CONFIG._unlockedBuildings = {
       autoservis:  !!runEffects.unlockAutoservis,
+      bank:  !!runEffects.unlockBank,
       supermarket: !!runEffects.unlockSupermarket,
       lesopark:    !!runEffects.unlockLesopark,
     };

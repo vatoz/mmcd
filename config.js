@@ -68,11 +68,27 @@ const CONFIG = {
   EVENTS: ['meteor', 'flood', 'hurricane'],
 };
 
+function loadWeights(){
+// Build weighted table for this cell
+      const weights = { ...CONFIG.BUILDING_WEIGHTS };
+      const unlocked = CONFIG._unlockedBuildings || {};
+      console.log(unlocked);
+      if (unlocked.bank)  weights.bank  = 4;
+      if (unlocked.autoservis)  weights.autoservis  = 12;
+      if (unlocked.supermarket) weights.supermarket  = 8;
+      if (unlocked.lesopark)    weights.lesopark     = 10;
+      return weights;
+
+}
+
 // For array (bank:10,house:5 ) return in two times more  bank than house
 function weightedRandom(weights) {
+  
   const filtered = Object.fromEntries(Object.entries(weights).filter(([, v]) => v > 0));
+  
   const keys = Object.keys(filtered);
   const total = keys.reduce((s, k) => s + filtered[k], 0);
+ 
   let r = Math.random() * total;
   for (const k of keys) { r -= filtered[k]; if (r <= 0) return k; }
   return keys[keys.length - 1];

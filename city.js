@@ -55,11 +55,14 @@ const City = (() => {
     centralParkCells = new Set();
     waterCells = new Set();
 
+    const weights=loadWeights();
+
+
     // Seed initial buildings
     const initialFill = CONFIG._initialFill || 0.6;
     for (let i = 0; i < n; i++) {
       if (rng() < initialFill) {
-        buildings[i] = weightedRandom(CONFIG.BUILDING_WEIGHTS);
+        buildings[i] = weightedRandom(weights);
       }
     }
 
@@ -232,8 +235,7 @@ const City = (() => {
 
   function _growCity() {
     const n = map.cells.length;
-    const unlocked = CONFIG._unlockedBuildings || {};
-
+   
     for (let i = 0; i < n; i++) {
       // Water cells are permanently non-buildable
       if (waterCells.has(i)) continue;
@@ -250,9 +252,11 @@ const City = (() => {
 
       if (buildings[i] !== null) continue;
       if (rubbleTimer[i] > 0) continue;
+      // Build weighted table for this cell
+      const weights =loadWeights();
 
       // Lesopark boost: neighboring lesopark raises growth chance
-      const nearLesopark = unlocked.lesopark &&
+      const nearLesopark = weights.lesopark>0 &&
         Array.from(map.graph[i]).some(j => buildings[j] === 'lesopark');
       const growChance = nearLesopark
         ? Math.min(0.95, CONFIG.GROWTH_CHANCE * 2.5)
@@ -263,12 +267,8 @@ const City = (() => {
       const neighborHasBuilding = Array.from(map.graph[i]).some(j => buildings[j] !== null);
       if (!neighborHasBuilding && Math.random() > 0.15) continue;
 
-      // Build weighted table for this cell
-      const weights = { ...CONFIG.BUILDING_WEIGHTS };
-      if (unlocked.autoservis)  weights.autoservis  = 12;
-      if (unlocked.supermarket) weights.supermarket  = 8;
-      if (unlocked.lesopark)    weights.lesopark     = 10;
-
+      
+      
       // Church bonus: boosts spawn quality nearby
       const nearChurch = Array.from(map.graph[i]).some(j => buildings[j] === 'church');
       if (nearChurch) {
